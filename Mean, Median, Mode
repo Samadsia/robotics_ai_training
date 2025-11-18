@@ -1,0 +1,57 @@
+# Day 1: Python fundamentals for Robotics / CV
+
+# -----------------------------
+# 1. Helper Functions: Mean, Median, Mode
+# -----------------------------
+from collections import Counter
+
+def compute_mean(lst):
+    return sum(lst) / len(lst) if lst else 0
+
+def compute_median(lst):
+    sorted_lst = sorted(lst)
+    n = len(lst)
+    if n == 0:
+        return 0
+    elif n % 2 == 1:
+        return sorted_lst[n // 2]
+    else:
+        return (sorted_lst[n//2 - 1] + sorted_lst[n//2]) / 2
+
+def compute_mode(lst):
+    if not lst:
+        return None
+    counter = Counter(lst)
+    mode_val = counter.most_common(1)[0][0]
+    return mode_val
+
+# -----------------------------
+# 2. Test helper functions
+# -----------------------------
+data = [2, 4, 4, 6, 8, 4, 10]
+
+print("Data:", data)
+print("Mean:", compute_mean(data))
+print("Median:", compute_median(data))
+print("Mode:", compute_mode(data))
+
+# -----------------------------
+# 3. Read/Write Text Files
+# -----------------------------
+# Write a text file
+with open("example.txt", "w") as f:
+    f.write("Robot sensor readings:\n")
+    f.write(str(data))
+
+# Read the text file
+with open("example.txt", "r") as f:
+    content = f.read()
+
+print("\nFile content:\n", content)
+
+# -----------------------------
+# 4. Using Lists and Dicts
+# -----------------------------
+# Example: Convert list to dict with counts (useful in CV preprocessing)
+counts = {x: data.count(x) for x in set(data)}
+print("\nCounts dict:", counts)
